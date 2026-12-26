@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Planejador de viagem de código aberto com cenário totalmente fictício.">
+<title>Concierge Open Demo · Vila Nuvem</title>
+<link rel="stylesheet" href="./style.css">
+<script src="./app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#principal">Pular para o conteúdo</a>
+<header class="top">
+  <a class="brand" href="#principal"><span class="logo" aria-hidden="true">✦</span> Concierge <span class="soft">Open Demo</span></a>
+  <nav aria-label="Navegação principal"><a href="#explorar">Explorar</a><a href="#roteiro">Roteiro</a><a href="#caixa">Orçamento</a><a href="#concierge">Concierge</a></nav>
+</header>
+<main id="principal">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="hero-main">
+      <span class="badge">DEMONSTRAÇÃO FICTÍCIA</span>
+      <p class="eyebrow">UM DESTINO IMAGINÁRIO · TRÊS DIAS</p>
+      <h1 id="titulo">Descubra<br>Vila Nuvem<span class="dot">.</span></h1>
+      <p>Monte seu roteiro, teste escolhas e acompanhe os custos de uma viagem inventada. Nenhuma reserva ou compra é feita.</p>
+      <a class="cta" href="#explorar">Explorar Vila Nuvem <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="illustration" role="img" aria-label="Ilustração vetorial de um vilarejo imaginário com montanhas e sol">
+      <svg viewBox="0 0 520 356" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect width="520" height="356" fill="#244b4e"/>
+        <circle cx="360" cy="101" r="62" fill="#ffbe7d"/>
+        <path d="M0 248L133 79L254 216L365 151L520 272V356H0Z" fill="#376a64"/>
+        <path d="M0 282L101 174L189 249L277 228L373 247L520 210V356H0Z" fill="#6b8b73"/>
+        <path d="M0 299Q160 263 308 296T520 289V356H0Z" fill="#1a393c"/>
+        <path d="M316 305l64-37 60 12 80-15v91H180z" fill="#336161"/>
+        <path d="M66 326l98-27 86 3-101 27-70 7z" fill="#dfa975"/>
+        <g fill="#f1dabc"><path d="M115 263h28v37h-28zM157 270h32v29h-32zM204 255h43v43h-43z"/></g>
+        <g fill="#a35648"><path d="M107 264l22-16 22 16zM149 270l24-17 24 17zM198 255l27-20 28 20z"/></g>
+        <g fill="#2f5750"><path d="M126 282h7v18h-7zM169 284h7v15h-7zM222 278h9v20h-9z"/></g>
+        <g fill="none" stroke="#fff1ca" stroke-width="2"><path d="M54 95q8-9 16 0 8-9 16 0M240 74q9-10 18 0 9-10 18 0M430 153q7-8 14 0 7-8 14 0"/></g>
+      </svg>
+      <span>PAISAGEM CONCEITUAL · SEM LOCALIZAÇÃO REAL</span>
+    </div>
+  </section>
+
+  <div class="notice"><strong>Ambiente simulado.</strong> Lugares, valores e recomendações são inventados. O app não pede cadastro, localização ou dados pessoais.</div>
+
+  <section id="explorar" class="section" aria-labelledby="explorar-title">
+    <p class="eyebrow">01 · CATÁLOGO</p>
+    <h2 id="explorar-title">O que fazer</h2>
+    <p class="sub">Escolha um dia e adicione experiências ao roteiro.</p>
+    <div class="toolbar">
+      <div id="filters" class="filters" aria-label="Filtrar experiências"></div>
+      <label class="select">Adicionar no
+        <select id="add-day">
+          <option value="1">Dia 1</option><option value="2">Dia 2</option><option value="3">Dia 3</option>
+        </select>
+      </label>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="roteiro" class="section" aria-labelledby="roteiro-title">
+    <p class="eyebrow">02 · PLANEJAMENTO</p>
+    <h2 id="roteiro-title">Seu roteiro</h2>
+    <p class="sub">Os horários representam uma ordem sugerida, não disponibilidade real.</p>
+    <div id="itinerary" class="itinerary"></div>
+  </section>
+
+  <section id="caixa" class="section" aria-labelledby="caixa-title">
+    <p class="eyebrow">03 · CUSTOS E PREPARO</p>
+    <h2 id="caixa-title">Organize a viagem</h2>
+    <p class="sub">Orçamento geral em reais fictícios, para uma pessoa.</p>
+    <div class="operations">
+      <div class="panel">
+        <h3>Orçamento simulado</h3>
+        <label class="select">Limite simulado
+          <select id="budget">
+            <option value="20000">R$ 200</option><option value="40000">R$ 400</option><option value="60000">R$ 600</option><option value="100000">R$ 1.000</option>
+          </select>
+        </label>
+        <dl id="costs" class="metrics"></dl>
+        <h4>Despesas extras simuladas</h4>
+        <div id="expense-opts" class="extra-options"></div>
+        <ul id="expense-list" class="list"></ul>
+      </div>
+      <div class="panel">
+        <h3>Checklist</h3>
+        <p id="check-progress"></p>
+        <progress id="check-meter" max="5" value="0" aria-label="Progresso do checklist"></progress>
+        <ul id="checklist" class="list checklist"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="concierge" class="section concierge" aria-labelledby="concierge-title">
+    <p class="eyebrow">04 · CONCIERGE LOCAL</p>
+    <h2 id="concierge-title">Pergunte ao guia</h2>
+    <p class="sub">Respostas simuladas com base no catálogo e nas suas escolhas. Sem IA ou serviços externos.</p>
+    <div id="dialogue" class="dialogue" role="log" aria-label="Conversa simulada" aria-live="polite">
+      <p class="bubble">Olá! Quer uma ideia para seu roteiro em Vila Nuvem?</p>
+    </div>
+    <div id="prompts" class="extra-options" aria-label="Perguntas sugeridas"></div>
+  </section>
+</main>
+<footer>
+  <div><strong>Concierge Open Demo</strong><br><small>Dados simulados. Suas escolhas ficam neste navegador, quando o armazenamento local está disponível.</small></div>
+  <button id="reset" class="ghost">Restaurar demonstração</button>
+</footer>
+<p id="feedback" class="sr-only" role="status"></p>
+<noscript><p>Ative o JavaScript para experimentar as funções da demonstração.</p></noscript>
+</body>
+</html>
